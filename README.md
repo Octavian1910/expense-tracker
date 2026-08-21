@@ -1,51 +1,91 @@
 # Expense Tracker
 
-A full-stack web application for managing personal expenses, built with Java and Spring Boot.
+This project was developed during my university practical training as part of a team project.
 
-## Features
+The application is an expense management system built using Java and Spring Boot. During the practical training, I worked on implementing reporting features and related functionality.
 
-- User registration and authentication
-- Expense management
-  - Create, edit and delete expenses
-  - Filter expenses by category, date range and keyword
-- Category management
-- Tag management
-- Budget management
-- Dashboard with expense statistics
-- Reports:
-  - Category Spending Report
-  - Tag Spending Report
-  - Monthly Spending Trend
-  - Payment Methods Report
-  - Budget vs Actual Report
-- CSV export for reports
-- Internationalisation support
-  - English
-  - Romanian
-- Global exception handling
-- Unit, controller and integration tests
+## My Contributions
 
-## Technologies
+The features implemented by me include:
 
-- Java 17
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Spring Security
-- Hibernate
-- Thymeleaf
-- PostgreSQL
-- Maven
-- Bootstrap
-- JUnit
+### Tag Spending Report
 
-## Project Structure
+* Implemented the Tag Spending Report
+* Added filtering by date range
+* Added validation for invalid date ranges
+* Added CSV export functionality
+* Implemented the service, repository queries and report data mapping required for the feature
+* Added the corresponding Thymeleaf page
 
-The application follows a layered architecture:
+### Category Spending Report
+
+* Implemented filtering by date range
+* Added CSV export functionality
+* Implemented report calculations, including totals and percentages
+* Added handling for invalid date ranges
+
+### Internationalisation
+
+* Added Romanian and English translations for the Tag Spending Report page
+
+### Bug Fixes and Improvements
+
+* Fixed issues related to date filtering
+* Fixed the `window` variable issue
+* Updated the implementation to work correctly with the project's existing architecture
+
+## Technologies Used
+
+* Java 17
+* Spring Boot
+* Spring MVC
+* Spring Data JPA
+* Hibernate
+* Thymeleaf
+* PostgreSQL
+* Maven
+* Bootstrap
+
+## Running the Project
+
+### 1. Create the database
+
+```sql
+CREATE DATABASE expense_tracker;
+```
+
+### 2. Create the configuration file
+
+Create the following file:
 
 ```text
-controller  -> Handles HTTP requests
-service     -> Contains business logic
-repository  -> Handles database access
-model       -> Defines application entities
-mapper      -> Maps data between different representations
+src/main/resources/application.properties
+```
+
+Example configuration:
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/expense_tracker
+spring.datasource.username=YOUR_USERNAME
+spring.datasource.password=YOUR_PASSWORD
+
+spring.jpa.hibernate.ddl-auto=update
+```
+
+The `application.properties` file is not included in this repository because it contains local database credentials.
+
+### 3. Run the application
+
+From the project root, run:
+
+```bash
+./mvnw spring-boot:run
+```
+
+### 4. Open the application
+
+Open the following address in your browser:
+
+```text
+http://localhost:8080
+```
