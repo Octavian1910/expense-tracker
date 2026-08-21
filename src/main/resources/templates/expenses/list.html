@@ -1,0 +1,61 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Expenses', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <a th:href="@{/expenses/new}" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg me-1"></i><span th:text="#{expense.add}">Add Expense</span>
+    </a>
+
+    <form th:action="@{/expenses}" method="get" class="row g-2 mb-3">
+        <div class="col-auto">
+            <input type="text" name="keyword" class="form-control"
+                   th:placeholder="#{expense.search.placeholder}"
+                   th:value="${param.keyword != null ? param.keyword[0] : ''}"/>
+        </div>
+        <div class="col-auto">
+            <select name="categoryId" class="form-select">
+                <option value="" th:text="#{expense.filter.allCategories}">All categories</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}" th:text="${c.name}"
+                        th:selected="${param.categoryId != null and param.categoryId[0] == c.id.toString()}"></option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary" th:text="#{expense.filter.submit}">Filter</button>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th th:text="#{expense.table.date}">Date</th>
+            <th th:text="#{expense.table.title}">Title</th>
+            <th th:text="#{expense.table.amount}">Amount</th>
+            <th th:text="#{expense.table.category}">Category</th>
+            <th th:text="#{expense.table.payment}">Payment</th>
+            <th th:text="#{expense.table.tags}">Tags</th>
+            <th th:text="#{expense.table.actions}">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${expenses}" th:with="deleteConfirm=#{expense.delete.confirm}">
+            <td th:text="${e.date}"></td>
+            <td th:text="${e.title}"></td>
+            <td th:text="${e.amount}"></td>
+            <td th:text="${e.category?.name} ?: #{expense.noCategory}"></td>
+            <td th:text="${e.paymentMethod ?: '-'}"></td>
+            <td th:text="${#strings.listJoin(e.tags.![name], ', ')}"></td>
+            <td>
+                <a th:href="@{/expenses/edit/{id}(id=${e.id})}"
+                   class="btn btn-sm btn-outline-secondary" th:text="#{expense.edit}">Edit</a>
+                <a th:href="@{/expenses/delete/{id}(id=${e.id})}"
+                   class="btn btn-sm btn-outline-danger"
+                   th:attr="onclick=|return confirm('${deleteConfirm}')|"
+                   th:text="#{expense.delete}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
+</body>
+</html>

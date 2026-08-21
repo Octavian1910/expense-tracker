@@ -1,0 +1,69 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Tag Spending Report', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <h2 class="mb-3" th:text="#{report.tags.title}">
+        Tag Spending Report
+    </h2>
+
+    <form th:action="@{/reports/tags}" method="get">
+
+        <div class="mb-3">
+            <label class="form-label"
+                   th:text="#{report.tags.from}">From</label>
+
+            <input type="date"
+                   name="from"
+                   th:value="${from}"
+                   class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"
+                   th:text="#{report.tags.to}">To</label>
+
+            <input type="date"
+                   name="to"
+                   th:value="${to}"
+                   class="form-control"/>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary mb-3"
+                th:text="#{report.tags.filter}">
+            Filter
+        </button>
+
+        <button type="submit"
+                formaction="/reports/tags/csv"
+                class="btn btn-primary mb-3"
+                th:text="#{report.tags.exportCsv}">
+            Export CSV
+        </button>
+
+    </form>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th th:text="#{report.tags.table.tag}">Tag</th>
+            <th th:text="#{report.tags.table.total}">Total</th>
+            <th th:text="#{report.tags.table.expenseCount}">
+                Expense Count
+            </th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="row : ${report}">
+            <td th:text="${row.tagName()}"></td>
+            <td th:text="${row.total()}"></td>
+            <td th:text="${row.expenseCount()}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+</th:block>
+</body>
+</html>

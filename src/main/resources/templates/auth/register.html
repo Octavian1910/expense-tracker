@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="#{register.pageTitle} + ' | Expense Tracker'">Register | Expense Tracker</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="bg-light d-flex align-items-center min-vh-100">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-sm-10 col-md-7 col-lg-5">
+
+            <!-- Language selector -->
+            <div class="text-end mb-2">
+                <a th:href="@{/auth/register(lang='en')}"
+                   th:classappend="${#locale.language == 'en'} ? 'fw-bold' : 'text-muted'">EN</a>
+                &middot;
+                <a th:href="@{/auth/register(lang='ro')}"
+                   th:classappend="${#locale.language == 'ro'} ? 'fw-bold' : 'text-muted'">RO</a>
+            </div>
+
+            <!-- Brand -->
+            <div class="text-center mb-4">
+                <i class="bi bi-cash-stack display-4 text-primary"></i>
+                <h2 class="fw-bold mt-2" th:text="#{register.title}">Create Account</h2>
+                <p class="text-muted" th:text="#{register.subtitle}">Start tracking your expenses today</p>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <!--
+                      th:object binds the form to the User model attribute.
+                      th:field auto-sets id, name, and value for each field.
+                      th:errors displays validation errors from BindingResult.
+                    -->
+                    <form th:action="@{/auth/register}" th:object="${user}" method="post" novalidate>
+
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold" th:text="#{register.username.label}">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input type="text" th:field="*{username}"
+                                       th:class="${#fields.hasErrors('username')} ? 'form-control is-invalid' : 'form-control'"
+                                       th:placeholder="#{register.username.placeholder}"
+                                       autofocus autocomplete="username"/>
+                            </div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}"
+                                 th:errors="*{username}"></div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold" th:text="#{register.email.label}">Email address</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" th:field="*{email}"
+                                       th:class="${#fields.hasErrors('email')} ? 'form-control is-invalid' : 'form-control'"
+                                       th:placeholder="#{register.email.placeholder}"
+                                       autocomplete="email"/>
+                            </div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}"
+                                 th:errors="*{email}"></div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold" th:text="#{register.password.label}">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" th:field="*{password}"
+                                       th:class="${#fields.hasErrors('password')} ? 'form-control is-invalid' : 'form-control'"
+                                       th:placeholder="#{register.password.placeholder}"
+                                       autocomplete="new-password"/>
+                            </div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}"
+                                 th:errors="*{password}"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                            <i class="bi bi-person-plus me-1"></i><span th:text="#{register.submit}">Create Account</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center mt-3 text-muted small">
+                <span th:text="#{register.haveAccount}">Already have an account?</span>
+                <a th:href="@{/auth/login}" class="fw-semibold" th:text="#{register.signIn}">Sign in</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

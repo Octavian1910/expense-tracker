@@ -1,0 +1,69 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Payment Methods Report', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <h2 class="mb-4">Payment Methods Report</h2>
+
+    <form th:action="@{/reports/payment-methods}" method="get" class="row g-2 mb-3">
+        <div class="col-auto">
+            <label for="fromDate" class="form-label">From Date:</label>
+            <input type="date" id="fromDate" name="fromDate" class="form-control"
+                   th:value="${fromDate}"/>
+        </div>
+        <div class="col-auto">
+            <label for="toDate" class="form-label">To Date:</label>
+            <input type="date" id="toDate" name="toDate" class="form-control"
+                   th:value="${toDate}"/>
+        </div>
+        <div class="col-auto d-flex align-items-end">
+            <button type="submit" class="btn btn-outline-primary">Filter</button>
+        </div>
+        <div class="col-auto d-flex align-items-end">
+            <a th:href="@{/reports/payment-methods/export(fromDate=${fromDate}, toDate=${toDate})}"
+               class="btn btn-outline-success">
+                <i class="bi bi-download me-1"></i>Download CSV
+            </a>
+        </div>
+    </form>
+
+    <th:block th:if="${report.isEmpty()}">
+        <div class="alert alert-info" role="alert">
+            No expenses found for the selected date range.
+        </div>
+    </th:block>
+
+    <th:block th:if="${!report.isEmpty()}">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Payment Method</th>
+                <th class="text-end">Total Spent</th>
+                <th class="text-end">Transaction Count</th>
+                <th class="text-end">Average Amount</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${report}">
+                <td th:text="${row.paymentMethod}"></td>
+                <td class="text-end" th:text="${#numbers.formatDecimal(row.totalSpent, 1, 2)}"></td>
+                <td class="text-end" th:text="${row.transactionCount}"></td>
+                <td class="text-end"
+                    th:text="${row.averageAmount != null ? #numbers.formatDecimal(row.averageAmount, 1, 2) : '-'}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <th:block th:if="${!report.isEmpty()}">
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">Summary</h5>
+                    <p>Total payment methods used: <strong th:text="${#lists.size(report)}"></strong></p>
+                    <p>Grand total spent: <strong th:text="${#numbers.formatDecimal(grandTotal, 1, 2)}"></strong></p>
+                </div>
+            </div>
+        </th:block>
+    </th:block>
+</th:block>
+</body>
+</html>
+

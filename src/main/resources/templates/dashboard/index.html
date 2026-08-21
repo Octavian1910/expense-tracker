@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Dashboard', ~{::content})}">
+<head><title>Dashboard</title></head>
+<body>
+<th:block th:fragment="content">
+
+    <!-- Page header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-0 fw-bold" th:text="#{dashboard.welcome(${username})}">Welcome back, User!</h4>
+            <p class="text-muted mb-0 small" th:text="#{dashboard.summary}">Here's a summary of your expenses.</p>
+        </div>
+        <a th:href="@{/expenses/new}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i><span th:text="#{dashboard.addExpense}">Add Expense</span>
+        </a>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                        <i class="bi bi-currency-euro text-primary fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small" th:text="#{dashboard.thisMonth}">This month</div>
+                        <div class="fw-bold fs-4" th:text="'€' + ${monthlyTotal}">€0.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                        <i class="bi bi-receipt text-success fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small" th:text="#{dashboard.transactions}">Transactions</div>
+                        <div class="fw-bold fs-4" th:text="${expenseCount}">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                        <i class="bi bi-tag text-warning fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small" th:text="#{dashboard.topCategory}">Top category</div>
+                        <div class="fw-bold fs-4" th:text="${topCategory} ?: '—'">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent expenses -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="fw-semibold" th:text="#{dashboard.recentExpenses}">Recent Expenses</span>
+            <a th:href="@{/expenses}" class="btn btn-sm btn-outline-primary" th:text="#{dashboard.viewAll}">View all</a>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover mb-0" th:if="${not #lists.isEmpty(recentExpenses)}">
+                <thead class="table-light">
+                <tr>
+                    <th th:text="#{dashboard.date}">Date</th>
+                    <th th:text="#{dashboard.title}">Title</th>
+                    <th th:text="#{dashboard.category}">Category</th>
+                    <th class="text-end" th:text="#{dashboard.amount}">Amount</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="expense : ${recentExpenses}">
+                    <td th:text="${expense.date}"></td>
+                    <td th:text="${expense.title}"></td>
+                    <td th:text="${expense.category?.name} ?: #{dashboard.uncategorised}"></td>
+                    <td class="text-end fw-semibold" th:text="'€' + ${expense.amount}"></td>
+                    <td>
+                        <a th:href="@{/expenses/edit/{id}(id=${expense.id})}"
+                           class="btn btn-sm btn-outline-secondary" th:text="#{dashboard.edit}">Edit</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="text-center text-muted py-5" th:if="${#lists.isEmpty(recentExpenses)}">
+                <i class="bi bi-inbox display-5 d-block mb-2"></i>
+                <span th:text="#{dashboard.noExpensesYet}">No expenses yet.</span>
+                <p class="mt-2 small">
+                    <a th:href="@{/expenses/new}" th:text="#{dashboard.addFirstExpense}">Add your first expense</a>
+                    <span th:text="#{dashboard.toSeeItHere}">to see it here.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

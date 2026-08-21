@@ -1,0 +1,60 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('New Expense', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <form th:action="@{/expenses/save}" th:object="${expense}" method="post" novalidate>
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="mb-3">
+            <input type="text" th:field="*{title}"
+                   th:class="${#fields.hasErrors('title')} ? 'form-control is-invalid' : 'form-control'"
+                   th:placeholder="#{expense.form.title.placeholder}"/>
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+        </div>
+
+        <div class="mb-3">
+            <input type="number" step="0.01" th:field="*{amount}"
+                   th:class="${#fields.hasErrors('amount')} ? 'form-control is-invalid' : 'form-control'"/>
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></div>
+        </div>
+
+        <div class="mb-3">
+            <input type="date" th:field="*{date}"
+                   th:class="${#fields.hasErrors('date')} ? 'form-control is-invalid' : 'form-control'"/>
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></div>
+        </div>
+
+        <div class="mb-3">
+            <select th:field="*{category}" class="form-select">
+                <option value="" th:text="#{expense.form.category.none}">No category</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <select th:field="*{paymentMethod}" class="form-select">
+                <option value="" th:text="#{expense.form.paymentMethod.none}">No payment method</option>
+                <option th:each="pm : ${paymentMethods}"
+                        th:value="${pm}" th:text="${pm}"></option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold d-block" th:text="#{expense.form.tags.label}">Tags</label>
+            <div class="form-check form-check-inline" th:each="t : ${tags}">
+                <input type="checkbox" class="form-check-input"
+                       th:field="*{tags}" th:value="${t.id}"/>
+                <label class="form-check-label" th:text="${t.name}" th:for="${#ids.prev('tags')}"></label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3" th:text="#{expense.form.save}">Save</button>
+    </form>
+</th:block>
+</body>
+</html>

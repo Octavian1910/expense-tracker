@@ -1,0 +1,62 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Expense Tracker — custom styles
+   All Bootstrap defaults are used; this file adds small overrides only.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Smooth transitions */
+.card {
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Active nav link underline */
+.navbar-dark .nav-link.active {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Form validation icons */
+.is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+/* Code / monospace in slides */
+code {
+    color: #0d9488;
+    background: #f0fdf4;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+}
+
+/* Amount column — right-aligned, monospace */
+.amount-cell {
+    font-family: 'Courier New', monospace;
+    text-align: right;
+}
+
+/* Category badge */
+.category-badge {
+    font-size: 0.75rem;
+    padding: 0.25em 0.6em;
+    border-radius: 999px;
+}
+
+/* Responsive table wrapper */
+.table-responsive-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Placeholder illustration */
+.empty-state-icon {
+    font-size: 4rem;
+    color: #cbd5e1;
+}
+
+/* Report illustration */
+.report-error-image {
+    width: min(100%, 260px);
+    height: auto;
+}

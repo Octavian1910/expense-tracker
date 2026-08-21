@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="#{login.pageTitle} + ' | Expense Tracker'">Login | Expense Tracker</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="bg-light d-flex align-items-center min-vh-100">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-sm-10 col-md-6 col-lg-5 col-xl-4">
+
+            <!-- Language selector -->
+            <div class="text-end mb-2">
+                <a th:href="@{/auth/login(lang='en')}"
+                   th:classappend="${#locale.language == 'en'} ? 'fw-bold' : 'text-muted'">EN</a>
+                &middot;
+                <a th:href="@{/auth/login(lang='ro')}"
+                   th:classappend="${#locale.language == 'ro'} ? 'fw-bold' : 'text-muted'">RO</a>
+            </div>
+
+            <!-- Brand -->
+            <div class="text-center mb-4">
+                <i class="bi bi-cash-stack display-4 text-primary"></i>
+                <h2 class="fw-bold mt-2" th:text="#{login.brand}">Expense Tracker</h2>
+                <p class="text-muted" th:text="#{login.subtitle}">Sign in to your account</p>
+            </div>
+
+            <!-- Card -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <!-- Success message after registration -->
+                    <div th:if="${successMsg}" class="alert alert-success py-2 small" th:text="${successMsg}"></div>
+
+                    <!-- Error message after failed login -->
+                    <div th:if="${errorMsg}" class="alert alert-danger py-2 small" th:text="${errorMsg}"></div>
+
+                    <!-- Logout confirmation -->
+                    <div th:if="${logoutMsg}" class="alert alert-info py-2 small" th:text="${logoutMsg}"></div>
+
+                    <!--
+                      Spring Security processes the POST to /auth/login automatically.
+                      The input names MUST be "username" and "password".
+                    -->
+                    <form th:action="@{/auth/login}" method="post">
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold" th:text="#{login.username.label}">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input type="text" id="username" name="username"
+                                       class="form-control" th:placeholder="#{login.username.placeholder}"
+                                       required autofocus autocomplete="username"/>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold" th:text="#{login.password.label}">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" id="password" name="password"
+                                       class="form-control" th:placeholder="#{login.password.placeholder}"
+                                       required autocomplete="current-password"/>
+                            </div>
+                        </div>
+
+                        <!-- CSRF token is inserted automatically by Thymeleaf + Spring Security -->
+                        <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                            <i class="bi bi-box-arrow-in-right me-1"></i><span th:text="#{login.submit}">Sign In</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Link to registration -->
+            <p class="text-center mt-3 text-muted small">
+                <span th:text="#{login.noAccount}">Don't have an account?</span>
+                <a th:href="@{/auth/register}" class="fw-semibold" th:text="#{login.createOne}">Create one</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

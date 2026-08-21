@@ -1,0 +1,32 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Tags', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <a th:href="@{/tags/new}" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg me-1"></i><span th:text="#{tag.add}">Add Tag</span>
+    </a>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th th:text="#{tag.table.name}">Name</th>
+            <th th:text="#{tag.table.actions}">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${tags}" th:with="deleteConfirm=#{tag.delete.confirm}">
+            <td th:text="${t.name}"></td>
+            <td>
+                <a th:href="@{/tags/edit/{id}(id=${t.id})}"
+                   class="btn btn-sm btn-outline-secondary" th:text="#{tag.edit}">Edit</a>
+                <a th:href="@{/tags/delete/{id}(id=${t.id})}"
+                   class="btn btn-sm btn-outline-danger"
+                   th:attr="onclick=|return confirm('${deleteConfirm}')|"
+                   th:text="#{tag.delete}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
+</body>
+</html>

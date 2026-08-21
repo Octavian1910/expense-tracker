@@ -1,0 +1,52 @@
+<!-- src/main/resources/templates/reports/budget-vs-actual.html -->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Budget vs Actual', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+
+    <h2>Budget vs Actual</h2>
+
+    <form th:action="@{/reports/budget_vs_actual}" method="get" class="row g-2 mb-3 align-items-end">
+        <div class="col-auto">
+            <label class="form-label mb-0">From</label>
+            <input type="date" name="from" class="form-control" th:value="${from}"/>
+        </div>
+        <div class="col-auto">
+            <label class="form-label mb-0">To</label>
+            <input type="date" name="to" class="form-control" th:value="${to}"/>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">View</button>
+        </div>
+    </form>
+
+    <p th:if="${errorMsg == null and #lists.isEmpty(rows)}" class="text-muted">
+        No budgets defined yet — set one up on the Budgets page
+    </p>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0" th:if="${monthLabel}" th:text="${monthLabel}"></h5>
+        <a class="btn btn-outline-secondary btn-sm"
+           th:href="@{/reports/budget_vs_actual/csv(from=${from},to=${to})}">
+            <i class="bi bi-download me-1"></i>Download CSV
+        </a>
+    </div>
+
+    <table class="table" th:if="${errorMsg == null and not #lists.isEmpty(rows)}">
+        <thead>
+        <tr><th>Category</th><th>Limit</th><th>Actual</th><th>Difference</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${rows}">
+            <td th:text="${r.category}"></td>
+            <td th:text="${r.limit}"></td>
+            <td th:text="${r.actual}"></td>
+            <td th:text="${r.diff}"></td>
+            <td th:text="${r.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+</th:block>
+</body>
+</html>

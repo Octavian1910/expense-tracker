@@ -1,0 +1,21 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('New Tag', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <form th:action="@{/tags/save}" th:object="${tag}" method="post" novalidate>
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="mb-3">
+            <input type="text" th:field="*{name}"
+                   th:class="${#fields.hasErrors('name')} ? 'form-control is-invalid' : 'form-control'"
+                   th:placeholder="#{tag.form.name.placeholder}"/>
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3" th:text="#{tag.form.save}">Save</button>
+    </form>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Budgets', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <a th:href="@{/budgets/new}" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-lg me-1"></i><span th:text="#{budget.add}">Add Budget</span>
+    </a>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th th:text="#{budget.table.category}">Category</th>
+            <th th:text="#{budget.table.monthlyLimit}">Monthly limit</th>
+            <th th:text="#{budget.table.actions}">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${budgets}" th:with="deleteConfirm=#{budget.delete.confirm}">
+            <td th:text="${b.category.name}"></td>
+            <td th:text="'€' + ${b.monthlyLimit}"></td>
+            <td>
+                <a th:href="@{/budgets/edit/{id}(id=${b.id})}"
+                   class="btn btn-sm btn-outline-secondary" th:text="#{budget.edit}">Edit</a>
+                <a th:href="@{/budgets/delete/{id}(id=${b.id})}"
+                   class="btn btn-sm btn-outline-danger"
+                   th:attr="onclick=|return confirm('${deleteConfirm}')|"
+                   th:text="#{budget.delete}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
+</body>
+</html>

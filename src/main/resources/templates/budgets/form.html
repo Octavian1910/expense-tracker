@@ -1,0 +1,32 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('New Budget', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <form th:action="@{/budgets/save}" th:object="${budget}" method="post" novalidate>
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="mb-3">
+            <select th:field="*{category}"
+                    th:class="${#fields.hasErrors('category')} ? 'form-select is-invalid' : 'form-select'">
+                <option value="" th:text="#{budget.form.category.select}">Select a category</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+        </div>
+
+        <div class="mb-3">
+            <input type="number" step="0.01" th:field="*{monthlyLimit}"
+                   th:class="${#fields.hasErrors('monthlyLimit')} ? 'form-control is-invalid' : 'form-control'"
+                   th:placeholder="#{budget.form.monthlyLimit.placeholder}"/>
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('monthlyLimit')}" th:errors="*{monthlyLimit}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3" th:text="#{budget.form.save}">Save</button>
+    </form>
+</th:block>
+</body>
+</html>

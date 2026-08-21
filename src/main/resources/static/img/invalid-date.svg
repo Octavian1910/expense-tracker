@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Invalid date illustration">
+  <rect width="320" height="180" rx="24" fill="#eef2ff"/>
+  <rect x="74" y="34" width="172" height="120" rx="18" fill="#ffffff" stroke="#c7d2fe" stroke-width="4"/>
+  <rect x="94" y="56" width="132" height="16" rx="8" fill="#dbeafe"/>
+  <rect x="94" y="84" width="92" height="16" rx="8" fill="#dbeafe"/>
+  <rect x="94" y="112" width="112" height="16" rx="8" fill="#dbeafe"/>
+  <circle cx="234" cy="128" r="26" fill="#fee2e2"/>
+  <path d="M224 118l20 20M244 118l-20 20" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+</svg>

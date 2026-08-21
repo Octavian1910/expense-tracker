@@ -1,0 +1,10 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Access denied', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <h4 th:text="#{error.403.title}">You don't have access to that</h4>
+    <p th:text="${msg}"></p>
+    <a th:href="@{/dashboard}" class="btn btn-primary" th:text="#{error.backToDashboard}">Back to dashboard</a>
+</th:block>
+</body>
+</html>
